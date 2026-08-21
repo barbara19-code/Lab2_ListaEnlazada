@@ -9,15 +9,15 @@
 typedef struct Node Node;
 
 struct Node {
-    void * data;
-    Node * next;
-    Node * prev;
+    void * data; //Puntero al dato
+    Node * next; //Puntero al siguiente nodo
+    Node * prev; //Puntero al nodo anterior
 };
 
 struct List {
-    Node * head;
-    Node * tail;
-    Node * current;
+    Node * head; //Primer Nodo
+    Node * tail; //Ultimo Nodo
+    Node * current; //Nodo Actual
 };
 
 typedef List List;
@@ -70,10 +70,18 @@ void * nextList(List * list) {
 //   - La segunda función retorna el dato del nodo anterior a current y actualiza el current para que apunte a ese nodo.
 
 void * lastList(List * list) {
+    if(list->tail != NULL){
+        list->current = list->tail;
+        return list->current->data;
+    }
     return NULL;
 }
 
 void * prevList(List * list) {
+    if(list->current != NULL && list->current->prev != NULL){
+        list->current = list->current->prev;
+        return list->current->data;
+    }
     return NULL;
 }
 
